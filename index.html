@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMRS Medika Nusantara - Prototype</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        figmaPink: '#F4B8C4',
+                        figmaPinkHover: '#EE9FB0',
+                        figmaTeal: '#1E7F74',
+                        figmaTealHover: '#16635A',
+                        figmaBg: '#F2F8F7',
+                        figmaTableHead: '#D5ECE9',
+                        figmaBorder: '#E2ECEA',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F2F8F7;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F2F8F7; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#1E7F74] selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- LAYAR 0: LOGIN ("Masuk ke SIMRS") -->
+    <!-- ===================================================================== -->
+    <div id="login-screen" class="min-h-screen w-full flex flex-col lg:flex-row">
+        <!-- Panel Kiri (50%): Pink lembut #F4B8C4 -->
+        <div class="w-full lg:w-1/2 bg-[#F4B8C4] p-8 sm:p-12 lg:p-20 flex flex-col justify-center">
+            <div class="max-w-md mx-auto lg:mx-0">
+                <p class="text-xs font-bold tracking-[0.15em] uppercase text-[#5A2D38] mb-3">
+                    RS MEDIKA NUSANTARA
+                </p>
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#2A151B] tracking-tight leading-tight mb-4">
+                    SIMRS Terpadu
+                </h1>
+                <p class="text-sm sm:text-base text-[#4A2530] leading-relaxed">
+                    Dari pendaftaran, IGD, rawat inap, farmasi, hingga kasir dan SATUSEHAT dalam satu alur kerja.
+                </p>
+            </div>
+        </div>
+
+        <!-- Panel Kanan (50%): Latar #F8FAFC dengan kartu putih di tengah -->
+        <div class="w-full lg:w-1/2 bg-[#F8FAFC] p-6 sm:p-12 flex items-center justify-center flex-1">
+            <div class="w-full max-w-md bg-white rounded-2xl border border-[#E2ECEA] shadow-xs p-7 sm:p-9">
+                <h2 class="text-xl font-bold text-slate-800 mb-6">Masuk ke SIMRS</h2>
+                
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Username</label>
+                        <input type="text" id="login-username" value="drg.andi" required
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74] focus:ring-2 focus:ring-[#1E7F74]/15 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kata sandi</label>
+                        <input type="password" id="login-password" value="••••••••" required
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74] focus:ring-2 focus:ring-[#1E7F74]/15 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Peran</label>
+                        <select id="login-role"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74] focus:ring-2 focus:ring-[#1E7F74]/15 transition-all">
+                            <option value="Admin" selected>Admin</option>
+                            <option value="Dokter">Dokter</option>
+                            <option value="Perawat">Perawat</option>
+                            <option value="Pendaftaran">Pendaftaran</option>
+                            <option value="Kasir/RM">Kasir/RM</option>
+                            <option value="Apoteker">Apoteker</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full py-2.5 px-4 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] active:scale-[0.99] text-white font-semibold text-sm shadow-xs transition-all cursor-pointer">
+                            Masuk
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-xs text-slate-400 mt-4 text-center">
+                    Akun uji digunakan untuk sesi demo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LAYOUT UTAMA APLIKASI (SETELAH LOGIN) -->
+    <!-- ===================================================================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row bg-[#F2F8F7]">
+        
+        <!-- Mobile Header Bar -->
+        <div class="lg:hidden bg-[#F4B8C4] px-4 py-3 flex items-center justify-between border-b border-[#E5A3B1] sticky top-0 z-30">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1E7F74]"></span>
+                <span class="font-bold text-sm text-[#2A151B]">SIMRS Medika</span>
+            </div>
+            <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg bg-white/40 text-[#2A151B] hover:bg-white/60">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Overlay Mobile Sidebar -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+        <!-- Sidebar Kiri (~220px, background #F4B8C4) -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[225px] shrink-0 bg-[#F4B8C4] flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+            <div>
+                <!-- Header Sidebar -->
+                <div class="flex items-center justify-between px-2 py-2 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#1E7F74] shrink-0"></span>
+                        <span class="font-bold text-[15px] text-[#2A151B] tracking-tight">SIMRS Medika</span>
+                    </div>
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden text-[#2A151B] p-1">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- 9 Menu Navigasi Sidebar -->
+                <nav id="sidebar-menu" class="space-y-1">
+                    <!-- Dirender lewat JS agar active state selalu sinkron -->
+                </nav>
+            </div>
+
+            <!-- Bagian Bawah Sidebar: Peran & Keluar -->
+            <div class="pt-4 border-t border-[#E4A2B0] space-y-2.5 px-1">
+                <p class="text-xs font-medium text-[#4A2530]">
+                    Peran: <span id="sidebar-role-label" class="font-bold text-[#2A151B]">Admin</span>
+                </p>
+                <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-lg bg-white/55 hover:bg-white/80 border border-[#DF99A8] text-xs font-semibold text-[#2A151B] transition-all cursor-pointer text-center">
+                    Keluar
+                </button>
+            </div>
+        </aside>
+
+        <!-- Area Konten Utama (#F2F8F7) -->
+        <main class="flex-1 min-w-0 p-5 sm:p-8 lg:px-10 lg:py-8 overflow-y-auto">
+            <div id="page-container" class="max-w-5xl mx-auto">
+                <!-- Konten halaman aktif dirender di sini -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL TINJAU OBAT ALERGI (FARMASI) -->
+    <!-- ===================================================================== -->
+    <div id="modal-farmasi" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-xl border border-[#E2ECEA] max-w-md w-full p-6 shadow-xl fade-in">
+            <h3 class="text-base font-bold text-slate-800 mb-1">Verifikasi Peringatan Alergi Obat</h3>
+            <p class="text-xs text-slate-500 mb-4" id="modal-farmasi-desc">Pasien memiliki riwayat alergi Penisilin.</p>
+            
+            <div class="p-3 rounded-lg bg-[#FEE2E2] text-[#991B1B] text-xs mb-4">
+                ⚠️ Obat diresepkan: <strong id="modal-farmasi-obat">Amoxicillin 500 mg</strong> terdeteksi kontraindikasi alergi Penisilin.
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Obat Alternatif Aman:</label>
+                <select id="modal-farmasi-alt" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                    <option value="Azithromycin 500 mg (Alternatif)">Azithromycin 500 mg (Makrolida - Aman)</option>
+                    <option value="Erythromycin 500 mg (Alternatif)">Erythromycin 500 mg (Makrolida - Aman)</option>
+                    <option value="Clindamycin 300 mg (Alternatif)">Clindamycin 300 mg (Linkosamida - Aman)</option>
+                </select>
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <button onclick="closeFarmasiModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="confirmFarmasiAlternative()" class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold cursor-pointer">
+                    Ganti & Verifikasi Resep
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CETAK KUITANSI (KASIR) -->
+    <!-- ===================================================================== -->
+    <div id="modal-kuitansi" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-xl border border-[#E2ECEA] max-w-md w-full p-6 shadow-xl fade-in" id="kuitansi-body">
+            <!-- Konten kuitansi dirender via JS -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKASI -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT STATE & LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. DATA & STATE APLIKASI ---
+        const state = {
+            isLoggedIn: false,
+            currentUser: 'drg.andi',
+            currentRole: 'Admin',
+            activePage: 'Beranda',
+
+            // Daftar 9 Menu Sidebar sesuai Figma
+            menus: [
+                'Beranda',
+                'Pendaftaran',
+                'Triase IGD',
+                'Rekam Medis',
+                'Peta Bed',
+                'Farmasi',
+                'Kasir',
+                'SATUSEHAT',
+                'Audit Log'
+            ],
+
+            // Statistik Beranda
+            stats: {
+                kunjunganHariIni: 186,
+                pasienIGD: 7,
+                resepMenunggu: 23
+            },
+
+            // Database Pasien (Pendaftaran)
+            patients: [
+                {
+                    rm: 'RM-00123',
+                    nik: '3274011203850001',
+                    nama: 'Budi Santoso',
+                    tglLahir: '12/03/1985',
+                    gender: 'Laki-laki',
+                    umur: '41 th',
+                    penjamin: 'BPJS',
+                    tujuan: 'Poli Umum',
+                    keluhan: 'Batuk pilek 3 hari',
+                    alergi: 'Penisilin',
+                    kondisi: 'Asma ringan'
+                },
+                {
+                    rm: 'RM-00145',
+                    nik: '3274022507900004',
+                    nama: 'Siti Aminah',
+                    tglLahir: '25/07/1990',
+                    gender: 'Perempuan',
+                    umur: '36 th',
+                    penjamin: 'Umum',
+                    tujuan: 'Poli Anak',
+                    keluhan: 'Kontrol imunisasi & demam ringan',
+                    alergi: 'Penisilin',
+                    kondisi: 'Tidak ada komorbid'
+                }
+            ],
+            searchQuery: '',
+            newPatientNik: '',
+
+            // Antrean Terbaru di Beranda
+            antreanTerbaru: [
+                { waktu: '08:15', rm: 'RM-00123', pasien: 'Budi Santoso', unit: 'Poli Umum', status: 'Dilayani' },
+                { waktu: '08:24', rm: 'RM-00145', pasien: 'Siti Aminah', unit: 'Poli Anak', status: 'Menunggu' },
+                { waktu: '08:31', rm: 'RM-00189', pasien: 'Rudi Hartono', unit: 'IGD', status: 'Tindak lanjut' }
+            ],
+
+            // Kartu Triase IGD
+            triaseList: [
+                { id: 'TR-1', rm: 'RM-00189', nama: 'Rudi Hartono', label: 'Merah, segera', info: 'Tn. R, 58 th, nyeri dada', tunggu: '00:04', warna: 'merah' },
+                { id: 'TR-2', rm: 'RM-00190', nama: 'Sari Wulandari', label: 'Kuning', info: 'Ny. S, 34 th, sesak ringan', tunggu: '00:11', warna: 'kuning' },
+                { id: 'TR-3', rm: 'RM-00191', nama: 'Dimas Pratama', label: 'Kuning', info: 'An. D, 6 th, demam tinggi', tunggu: '00:17', warna: 'kuning' },
+                { id: 'TR-4', rm: 'RM-00192', nama: 'Agus Salim', label: 'Hijau', info: 'Tn. A, 25 th, luka lecet', tunggu: '00:26', warna: 'hijau' }
+            ],
+            selectedTriaseId: 'TR-1',
+
+            // Rekam Medis (CPPT & ICD-10)
+            selectedRmeRm: 'RM-00123',
+            soap: {
+                s: 'Batuk pilek 3 hari',
+                o: 'TD 120/80, suhu 37,8 °C',
+                a: 'Infeksi saluran napas',
+                p: 'Terapi simptomatik, kontrol 3 hari'
+            },
+            icdOptions: [
+                { code: 'J06.9', desc: 'Infeksi saluran napas atas akut' },
+                { code: 'J00', desc: 'Nasofaringitis akut' },
+                { code: 'J20.9', desc: 'Bronkitis akut' }
+            ],
+            selectedIcd: 'J06.9',
+
+            // Peta Bed (18 Bed sesuai warna persis screenshot Figma)
+            // Kosong: 1,3,5,6,9,11,12,13,15,18 | Terisi: 2,4,7,10,14,17 | Dibersihkan: 8,16
+            beds: [
+                { no: 1, status: 'Kosong' },
+                { no: 2, status: 'Terisi' },
+                { no: 3, status: 'Kosong' },
+                { no: 4, status: 'Terisi' },
+                { no: 5, status: 'Kosong' },
+                { no: 6, status: 'Kosong' },
+                { no: 7, status: 'Terisi' },
+                { no: 8, status: 'Dibersihkan' },
+                { no: 9, status: 'Kosong' },
+                { no: 10, status: 'Terisi' },
+                { no: 11, status: 'Kosong' },
+                { no: 12, status: 'Kosong' },
+                { no: 13, status: 'Kosong' },
+                { no: 14, status: 'Terisi' },
+                { no: 15, status: 'Kosong' },
+                { no: 16, status: 'Dibersihkan' },
+                { no: 17, status: 'Terisi' },
+                { no: 18, status: 'Kosong' }
+            ],
+            dischargeChecklist: {
+                resume: false,
+                obat: false,
+                tagihan: false
+            },
+
+            // Farmasi
+            resepList: [
+                { no: 'RX-0401', pasien: 'Budi Santoso', obat: 'Paracetamol 500 mg, CTM', status: 'Diverifikasi' },
+                { no: 'RX-0402', pasien: 'Siti Aminah', obat: 'Amoxicillin 500 mg', status: 'Perlu cek' }
+            ],
+            reviewingRxNo: null,
+
+            // Kasir
+            selectedKasirPasien: 'Budi Santoso',
+            tagihanPasien: {
+                'Budi Santoso': {
+                    rm: 'RM-00123',
+                    penjamin: 'BPJS',
+                    lunas: false,
+                    items: [
+                        { nama: 'Konsultasi Poli Umum', qty: 1, biaya: 150000 },
+                        { nama: 'Obat', qty: 2, biaya: 150000 },
+                        { nama: 'Administrasi', qty: 1, biaya: 15000 }
+                    ]
+                },
+                'Siti Aminah': {
+                    rm: 'RM-00145',
+                    penjamin: 'Umum',
+                    lunas: false,
+                    items: [
+                        { nama: 'Konsultasi Poli Anak', qty: 1, biaya: 175000 },
+                        { nama: 'Obat', qty: 1, biaya: 85000 },
+                        { nama: 'Administrasi', qty: 1, biaya: 15000 }
+                    ]
+                }
+            },
+
+            // SATUSEHAT
+            satusehatStats: {
+                terkirim: 398,
+                menunggu: 9,
+                gagal: 5
+            },
+            satusehatQueue: [
+                { id: 'KJ-014', pasien: 'Budi Santoso', status: 'Terkirim' },
+                { id: 'KJ-015', pasien: 'Dewi Lestari', status: 'Gagal' },
+                { id: 'KJ-016', pasien: 'Agus Setiawan', status: 'Menunggu' }
+            ],
+
+            // Audit Log
+            auditLogs: [
+                { waktu: '09:14', pengguna: 'dr. Andi', aksi: 'Lihat', rm: 'RM-00123', status: 'Berhasil' },
+                { waktu: '10:02', pengguna: 'Suster Rini', aksi: 'Ubah', rm: 'RM-00145', status: 'Berhasil' },
+                { waktu: '10:28', pengguna: 'Perawat IGD', aksi: 'Ubah', rm: 'RM-00189', status: 'Ditolak' }
+            ],
+
+            // Hak Akses Per Peran
+            roleMatrix: [
+                { menu: 'Pendaftaran', Dokter: false, Perawat: false, Pendaftaran: true, 'Kasir/RM': false, Apoteker: false, Admin: true },
+                { menu: 'Triase IGD', Dokter: true, Perawat: true, Pendaftaran: false, 'Kasir/RM': false, Apoteker: false, Admin: true },
+                { menu: 'Rekam Medis', Dokter: true, Perawat: true, Pendaftaran: false, 'Kasir/RM': true, Apoteker: false, Admin: true },
+                { menu: 'Farmasi', Dokter: false, Perawat: false, Pendaftaran: false, 'Kasir/RM': false, Apoteker: true, Admin: true },
+                { menu: 'Kasir', Dokter: false, Perawat: false, Pendaftaran: false, 'Kasir/RM': true, Apoteker: false, Admin: true },
+                { menu: 'SATUSEHAT', Dokter: false, Perawat: false, Pendaftaran: false, 'Kasir/RM': true, Apoteker: false, Admin: true }
+            ]
+        };
+
+        // --- 2. UTILITAS ---
+        function getCurrentTime() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function getBadgeHtml(status) {
+            const hijau = ['Dilayani', 'Kosong', 'Diverifikasi', 'Terkirim', 'Berhasil', 'Lunas', 'Diserahkan', 'Selesai'];
+            const kuning = ['Menunggu', 'Dibersihkan', 'Perlu cek'];
+            
+            if (hijau.includes(status)) {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#166534]">${status}</span>`;
+            }
+            if (kuning.includes(status)) {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">${status}</span>`;
+            }
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEE2E2] text-[#991B1B]">${status}</span>`;
+        }
+
+        function addAudit(aksi, rm, status = 'Berhasil') {
+            state.auditLogs.unshift({
+                waktu: getCurrentTime(),
+                pengguna: state.currentUser || state.currentRole,
+                aksi,
+                rm,
+                status
+            });
+        }
+
+        function showToast(message, actionLabel = null, actionCallback = null) {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = 'bg-white border border-[#E2ECEA] border-l-4 border-l-[#1E7F74] rounded-xl shadow-lg p-3.5 flex items-center justify-between gap-3 pointer-events-auto fade-in';
+            
+            const textSpan = document.createElement('span');
+            textSpan.className = 'text-xs font-medium text-slate-700 leading-snug';
+            textSpan.textContent = message;
+            toast.appendChild(textSpan);
+
+            if (actionLabel && actionCallback) {
+                const btn = document.createElement('button');
+                btn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-[#1E7F74] text-white text-[11px] font-semibold hover:bg-[#16635A] cursor-pointer';
+                btn.textContent = actionLabel;
+                btn.onclick = () => {
+                    actionCallback();
+                    toast.remove();
+                };
+                toast.appendChild(btn);
+            }
+
+            box.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => toast.remove(), 250);
+                }
+            }, 4200);
+        }
+
+        // --- 3. AUTH & NAVIGASI ---
+        function handleLogin(e) {
+            e.preventDefault();
+            state.currentUser = document.getElementById('login-username').value.trim() || 'drg.andi';
+            state.currentRole = document.getElementById('login-role').value;
+            state.isLoggedIn = true;
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            document.getElementById('sidebar-role-label').textContent = state.currentRole;
+
+            addAudit('Login Sistem', '-');
+            navigateTo('Beranda');
+        }
+
+        function handleLogout() {
+            state.isLoggedIn = false;
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.toggle('-translate-x-full');
+            bd.classList.toggle('hidden');
+        }
+
+        function navigateTo(pageName) {
+            state.activePage = pageName;
+            renderSidebarMenu();
+            renderActivePage();
+
+            if (window.innerWidth < 1024) {
+                const sb = document.getElementById('sidebar');
+                if (!sb.classList.contains('-translate-x-full')) {
+                    toggleMobileSidebar();
+                }
+            }
+        }
+
+        function renderSidebarMenu() {
+            const nav = document.getElementById('sidebar-menu');
+            nav.innerHTML = state.menus.map(menu => {
+                const isActive = state.activePage === menu;
+                if (isActive) {
+                    return `
+                        <button onclick="navigateTo('${menu}')"
+                            class="w-full text-left px-3.5 py-2.5 rounded-lg bg-[#1E7F74] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer">
+                            ${menu}
+                        </button>
+                    `;
+                }
+                return `
+                    <button onclick="navigateTo('${menu}')"
+                        class="w-full text-left px-3.5 py-2.5 rounded-lg text-[#3F1F28] hover:bg-white/35 text-xs font-medium transition-all cursor-pointer">
+                        ${menu}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // --- 4. RENDER HALAMAN AKTIF ---
+        function renderActivePage() {
+            const container = document.getElementById('page-container');
+            switch (state.activePage) {
+                case 'Beranda': renderBeranda(container); break;
+                case 'Pendaftaran': renderPendaftaran(container); break;
+                case 'Triase IGD': renderTriaseIGD(container); break;
+                case 'Rekam Medis': renderRekamMedis(container); break;
+                case 'Peta Bed': renderPetaBed(container); break;
+                case 'Farmasi': renderFarmasi(container); break;
+                case 'Kasir': renderKasir(container); break;
+                case 'SATUSEHAT': renderSatusehat(container); break;
+                case 'Audit Log': renderAuditLog(container); break;
+            }
+        }
+
+        // =====================================================================
+        // LAYAR 1: BERANDA
+        // =====================================================================
+        function renderBeranda(container) {
+            // Hitung bed terisi dari state.beds (default: 6 terisi di grid atau 14/18 sesuai figma, mari sinkronkan dinamis!)
+            // Pada screenshot Figma tertulis "14/18" secara keseluruhan RS, namun saat user klik bed di Peta Bed, angka ini ikut berubah dinamis.
+            const deltaBed = state.beds.filter(b => b.status === 'Terisi').length - 6;
+            const displayBedTerisi = Math.max(0, Math.min(18, 14 + deltaBed));
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <!-- Header -->
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Beranda</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Ringkasan operasional hari ini</p>
+                    </div>
+
+                    <!-- 4 Kartu Statistik Sejajar -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Kunjungan hari ini</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1.5">${state.stats.kunjunganHariIni}</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Pasien di IGD</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1.5">${state.stats.pasienIGD}</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Bed terisi</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1.5">${displayBedTerisi}/18</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Resep menunggu</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1.5">${state.stats.resepMenunggu}</p>
+                        </div>
+                    </div>
+
+                    <!-- Banner Peringatan Kuning -->
+                    <div onclick="navigateTo('Triase IGD')"
+                        class="bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] px-4 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between cursor-pointer hover:bg-[#FDE68A]/70 transition-colors">
+                        <span>⚠️ 2 pasien IGD melewati batas waktu tunggu triase kuning.</span>
+                        <span class="text-[11px] font-semibold underline hidden sm:inline">Periksa IGD →</span>
+                    </div>
+
+                    <!-- Kartu Alur Pasien -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Alur pasien (klik untuk membuka)</h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${['Pendaftaran', 'Triase IGD', 'Rekam Medis', 'Peta Bed', 'Farmasi', 'Kasir'].map(step => `
+                                <button onclick="navigateTo('${step}')"
+                                    class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#F2F8F7] border border-slate-200 hover:border-[#1E7F74] text-xs font-medium text-slate-700 hover:text-[#1E7F74] transition-all cursor-pointer">
+                                    ${step} →
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Kartu Antrean Terbaru -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold text-slate-800">Antrean terbaru</h3>
+                            <span class="text-[11px] text-slate-400">Klik badge status untuk mengubah status layanan</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">Waktu</th>
+                                        <th class="py-2.5 px-3.5">Pasien</th>
+                                        <th class="py-2.5 px-3.5">Unit</th>
+                                        <th class="py-2.5 px-3.5">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${state.antreanTerbaru.map((item, idx) => `
+                                        <tr class="hover:bg-slate-50/80 transition-colors">
+                                            <td class="py-2.5 px-3.5 font-medium text-slate-600 whitespace-nowrap">${item.waktu}</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${item.pasien}</td>
+                                            <td class="py-2.5 px-3.5 text-slate-600">${item.unit}</td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">
+                                                <button onclick="cycleAntreanStatus(${idx})" title="Klik untuk ubah status" class="cursor-pointer hover:opacity-80 transition-opacity">
+                                                    ${getBadgeHtml(item.status)}
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function cycleAntreanStatus(idx) {
+            const order = ['Menunggu', 'Dilayani', 'Tindak lanjut', 'Selesai'];
+            const current = state.antreanTerbaru[idx].status;
+            const next = order[(order.indexOf(current) + 1) % order.length];
+            state.antreanTerbaru[idx].status = next;
+            addAudit('Ubah Status Antrean', state.antreanTerbaru[idx].rm);
+            renderActivePage();
+            showToast(`Status antrean ${state.antreanTerbaru[idx].pasien} diubah menjadi "${next}".`);
+        }
+
+        // =====================================================================
+        // LAYAR 2: PENDAFTARAN (FITUR UTAMA TAMBAH PASIEN)
+        // =====================================================================
+        function renderPendaftaran(container) {
+            const q = state.searchQuery.toLowerCase().trim();
+            const filteredPatients = state.patients.filter(p =>
+                !q ||
+                p.rm.toLowerCase().includes(q) ||
+                p.nama.toLowerCase().includes(q) ||
+                p.nik.includes(q) ||
+                p.tglLahir.includes(q)
+            );
+
+            // Cek apakah NIK yang diketik di form pasien baru sudah terdaftar
+            const nikInput = state.newPatientNik.trim();
+            const isNikDuplicate = nikInput.length >= 6 && state.patients.some(p => p.nik === nikInput);
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <!-- Header -->
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Pendaftaran</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Cari pasien, cek duplikasi, lalu daftarkan poli atau IGD</p>
+                    </div>
+
+                    <!-- Kartu 1: Cari pasien -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Cari pasien</h3>
+                        <label class="block text-[11px] font-medium text-slate-500 mb-1.5">NIK / No. RM / Nama + tanggal lahir</label>
+                        <div class="flex gap-2.5">
+                            <input type="text" id="search-patient-input" value="${state.searchQuery}"
+                                oninput="handleSearchPatientInput(this.value)"
+                                placeholder="Contoh: 3274 atau Budi Santoso atau RM-00123"
+                                class="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            <button onclick="renderActivePage()"
+                                class="px-5 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer shrink-0">
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Hasil pencarian -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold text-slate-800">Hasil pencarian</h3>
+                            <span class="text-[11px] text-slate-400">${filteredPatients.length} pasien ditemukan</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">No. RM</th>
+                                        <th class="py-2.5 px-3.5">Nama</th>
+                                        <th class="py-2.5 px-3.5">Tgl lahir</th>
+                                        <th class="py-2.5 px-3.5">Penjamin</th>
+                                        <th class="py-2.5 px-3.5">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${filteredPatients.length === 0 ? `
+                                        <tr>
+                                            <td colspan="5" class="py-6 text-center text-slate-400">Pasien tidak ditemukan. Silakan daftarkan pada form Pasien baru di bawah.</td>
+                                        </tr>
+                                    ` : filteredPatients.map(p => `
+                                        <tr class="hover:bg-slate-50/80">
+                                            <td class="py-2.5 px-3.5 font-mono font-semibold text-slate-700 whitespace-nowrap">${p.rm}</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${p.nama}</td>
+                                            <td class="py-2.5 px-3.5 text-slate-600 whitespace-nowrap">${p.tglLahir}</td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">
+                                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${p.penjamin === 'BPJS' ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-slate-100 text-slate-700'}">
+                                                    ${p.penjamin}
+                                                </span>
+                                            </td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">
+                                                <button onclick="selectExistingPatient('${p.rm}')"
+                                                    class="px-3 py-1 rounded-md bg-[#1E7F74] hover:bg-[#16635A] text-white text-[11px] font-semibold transition-colors cursor-pointer">
+                                                    Pilih
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Pasien baru (Form Tambah Pasien) -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Pasien baru</h3>
+                        
+                        <!-- Banner Status Duplikasi NIK -->
+                        <div id="nik-status-banner" class="mb-4 px-3.5 py-2 rounded-lg text-xs font-medium ${isNikDuplicate ? 'bg-[#FEE2E2] text-[#991B1B]' : 'bg-[#DCFCE7] text-[#166534]'}">
+                            ${isNikDuplicate 
+                                ? '⚠️ NIK sudah terdaftar di database! Gunakan pencarian di atas.' 
+                                : '✓ NIK belum terdaftar, pendaftaran dapat dilanjutkan.'}
+                        </div>
+
+                        <form onsubmit="handleAddNewPatient(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama lengkap <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="new-nama" required placeholder="Sesuai KTP"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tujuan</label>
+                                    <select id="new-tujuan"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                        <option value="IGD" selected>IGD</option>
+                                        <option value="Poli Umum">Poli Umum</option>
+                                        <option value="Poli Anak">Poli Anak</option>
+                                        <option value="Poli Gigi">Poli Gigi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cara bayar</label>
+                                    <select id="new-bayar"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                        <option value="BPJS" selected>BPJS</option>
+                                        <option value="Umum">Umum</option>
+                                        <option value="Asuransi">Asuransi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Keluhan awal (triage)</label>
+                                    <input type="text" id="new-keluhan" placeholder="Sesak napas sejak 2 jam lalu"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK (Opsional / Cek Duplikasi)</label>
+                                    <input type="text" id="new-nik" value="${state.newPatientNik}" maxlength="16"
+                                        oninput="handleNewNikInput(this.value)"
+                                        placeholder="16 digit NIK (otomatis jika kosong)"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal lahir (Opsional)</label>
+                                    <input type="date" id="new-tgllahir" value="1992-05-14"
+                                        class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                                </div>
+                            </div>
+
+                            <div class="pt-1">
+                                <button type="submit"
+                                    class="px-4 py-2.5 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] active:scale-[0.99] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer">
+                                    Simpan dan masuk antrean
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSearchPatientInput(val) {
+            state.searchQuery = val;
+            renderActivePage();
+            const inp = document.getElementById('search-patient-input');
+            if (inp) {
+                inp.focus();
+                inp.setSelectionRange(val.length, val.length);
+            }
+        }
+
+        function handleNewNikInput(val) {
+            state.newPatientNik = val;
+            const banner = document.getElementById('nik-status-banner');
+            if (!banner) return;
+            const dup = val.trim().length >= 6 && state.patients.some(p => p.nik === val.trim());
+            if (dup) {
+                banner.className = 'mb-4 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#FEE2E2] text-[#991B1B]';
+                banner.textContent = '⚠️ NIK sudah terdaftar di database! Gunakan pencarian di atas.';
+            } else {
+                banner.className = 'mb-4 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#DCFCE7] text-[#166534]';
+                banner.textContent = '✓ NIK belum terdaftar, pendaftaran dapat dilanjutkan.';
+            }
+        }
+
+        function selectExistingPatient(rm) {
+            const p = state.patients.find(item => item.rm === rm);
+            if (!p) return;
+
+            state.selectedRmeRm = p.rm;
+            const jam = getCurrentTime();
+            state.antreanTerbaru.unshift({
+                waktu: jam,
+                rm: p.rm,
+                pasien: p.nama,
+                unit: p.tujuan || 'Poli Umum',
+                status: 'Menunggu'
+            });
+            state.stats.kunjunganHariIni += 1;
+            addAudit('Daftarkan Kunjungan Ulang', p.rm);
+
+            showToast(
+                `${p.nama} (${p.rm}) berhasil masuk antrean ${p.tujuan || 'Poli Umum'}.`,
+                'Buka Rekam Medis',
+                () => navigateTo('Rekam Medis')
+            );
+        }
+
+        function handleAddNewPatient(e) {
+            e.preventDefault();
+            const nama = document.getElementById('new-nama').value.trim();
+            if (!nama) return;
+
+            const tujuan = document.getElementById('new-tujuan').value;
+            const bayar = document.getElementById('new-bayar').value;
+            const keluhan = document.getElementById('new-keluhan').value.trim() || 'Pemeriksaan awal';
+            const rawNik = document.getElementById('new-nik').value.trim();
+            const rawDob = document.getElementById('new-tgllahir').value;
+
+            // Format tanggal lahir ke DD/MM/YYYY
+            let formattedDob = '14/05/1992';
+            if (rawDob) {
+                const parts = rawDob.split('-');
+                if (parts.length === 3) formattedDob = `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+
+            // Generate No. RM berurutan (RM-00146, dst)
+            const nextNum = 145 + state.patients.length - 1;
+            const newRm = `RM-${String(nextNum).padStart(5, '0')}`;
+            const finalNik = rawNik || `32740${Math.floor(10000000000 + Math.random() * 89999999999)}`;
+            const jam = getCurrentTime();
+
+            // 1. Tambah ke database pasien (Hasil pencarian)
+            const newPatient = {
+                rm: newRm,
+                nik: finalNik,
+                nama: nama,
+                tglLahir: formattedDob,
+                gender: 'Laki-laki',
+                umur: '34 th',
+                penjamin: bayar,
+                tujuan: tujuan,
+                keluhan: keluhan,
+                alergi: 'Tidak ada',
+                kondisi: 'Stabil'
+            };
+            state.patients.unshift(newPatient);
+
+            // 2. Tambah ke Antrean Terbaru (Beranda) paling atas
+            state.antreanTerbaru.unshift({
+                waktu: jam,
+                rm: newRm,
+                pasien: nama,
+                unit: tujuan,
+                status: tujuan === 'IGD' ? 'Tindak lanjut' : 'Menunggu'
+            });
+
+            // 3. Update Statistik Beranda
+            state.stats.kunjunganHariIni += 1;
+            if (tujuan === 'IGD') {
+                state.stats.pasienIGD += 1;
+                // Tambahkan juga ke daftar Triase IGD
+                state.triaseList.unshift({
+                    id: `TR-${Date.now()}`,
+                    rm: newRm,
+                    nama: nama,
+                    label: 'Kuning',
+                    info: `${nama}, ${keluhan}`,
+                    tunggu: '00:01',
+                    warna: 'kuning'
+                });
+            }
+
+            // 4. Tambah ke antrean SATUSEHAT & Kasir
+            state.satusehatQueue.unshift({
+                id: `KJ-0${17 + state.satusehatQueue.length}`,
+                pasien: nama,
+                status: 'Menunggu'
+            });
+            state.satusehatStats.menunggu += 1;
+
+            state.tagihanPasien[nama] = {
+                rm: newRm,
+                penjamin: bayar,
+                lunas: false,
+                items: [
+                    { nama: `Pendaftaran & ${tujuan}`, qty: 1, biaya: 150000 },
+                    { nama: 'Administrasi', qty: 1, biaya: 15000 }
+                ]
+            };
+
+            // 5. Catat ke Audit Log
+            addAudit('Tambah Pasien Baru', newRm, 'Berhasil');
+
+            // Reset form & set pasien aktif untuk RME/Kasir
+            state.newPatientNik = '';
+            state.selectedRmeRm = newRm;
+            state.selectedKasirPasien = nama;
+
+            renderActivePage();
+
+            showToast(
+                `Pasien ${nama} (${newRm}) berhasil disimpan & masuk antrean ${tujuan}!`,
+                'Lihat di Beranda',
+                () => navigateTo('Beranda')
+            );
+        }
+
+        // =====================================================================
+        // LAYAR 3: TRIASE IGD
+        // =====================================================================
+        function renderTriaseIGD(container) {
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Triase IGD</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Prioritas pasien berdasarkan warna dan waktu tunggu</p>
+                    </div>
+
+                    <!-- 4 Kartu Triase Berwarna -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        ${state.triaseList.map(t => {
+                            const isSelected = state.selectedTriaseId === t.id;
+                            let cardColors = 'bg-[#DCFCE7] border-[#86EFAC] text-[#166534]';
+                            if (t.warna === 'merah') cardColors = 'bg-[#FEE2E2] border-[#FCA5A5] text-[#991B1B]';
+                            if (t.warna === 'kuning') cardColors = 'bg-[#FEF3C7] border-[#FCD34D] text-[#92400E]';
+
+                            return `
+                                <div onclick="selectTriaseCard('${t.id}')"
+                                    class="p-4 rounded-xl border ${cardColors} ${isSelected ? 'ring-2 ring-[#1E7F74] shadow-sm' : ''} cursor-pointer transition-all hover:opacity-95">
+                                    <p class="text-xs font-bold">${t.label}</p>
+                                    <p class="text-[11px] font-medium mt-1 leading-snug">${t.info}</p>
+                                    <p class="text-[11px] opacity-80 mt-2">Tunggu ${t.tunggu}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Kartu Tindakan Cepat -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Tindakan cepat</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="openCpptFromTriase()"
+                                class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                                Buka CPPT
+                            </button>
+                            <button onclick="navigateTo('Peta Bed')"
+                                class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-700 transition-all cursor-pointer">
+                                Cari bed rawat inap
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTriaseCard(id) {
+            state.selectedTriaseId = id;
+            const item = state.triaseList.find(t => t.id === id);
+            if (item) {
+                showToast(`Pasien triase dipilih: ${item.info}`);
+            }
+            renderActivePage();
+        }
+
+        function openCpptFromTriase() {
+            const item = state.triaseList.find(t => t.id === state.selectedTriaseId);
+            if (item && state.patients.some(p => p.rm === item.rm)) {
+                state.selectedRmeRm = item.rm;
+            }
+            navigateTo('Rekam Medis');
+        }
+
+        // =====================================================================
+        // LAYAR 4: REKAM MEDIS (CPPT, SOAP, ICD-10)
+        // =====================================================================
+        function renderRekamMedis(container) {
+            const patient = state.patients.find(p => p.rm === state.selectedRmeRm) || state.patients[0];
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Rekam Medis</h1>
+                            <p class="text-xs text-slate-500 mt-0.5">CPPT, SOAP, dan saran kode ICD-10</p>
+                        </div>
+                        <select onchange="state.selectedRmeRm = this.value; renderActivePage();"
+                            class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            ${state.patients.map(p => `
+                                <option value="${p.rm}" ${p.rm === patient.rm ? 'selected' : ''}>${p.rm} — ${p.nama}</option>
+                            `).join('')}
+                        </select>
+                    </div>
+
+                    <!-- Banner Info Pasien Aktif -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800">
+                                ${patient.nama} • ${patient.rm} • ${patient.gender}, ${patient.umur} • ${patient.penjamin}
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#FEE2E2] text-[#991B1B]">
+                                    Alergi: ${patient.alergi || 'Penisilin'}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">
+                                    ${patient.kondisi || 'Asma ringan'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layout 2 Kolom: CPPT (SOAP) & Saran kode ICD-10 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <!-- Kolom Kiri: CPPT (SOAP) -->
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs space-y-3.5">
+                            <h3 class="text-xs font-bold text-slate-800">CPPT (SOAP)</h3>
+                            
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">S - Subjektif</label>
+                                <input type="text" id="soap-s" value="${state.soap.s}"
+                                    oninput="state.soap.s = this.value"
+                                    class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">O - Objektif</label>
+                                <input type="text" id="soap-o" value="${state.soap.o}"
+                                    oninput="state.soap.o = this.value"
+                                    class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">A - Asesmen</label>
+                                <input type="text" id="soap-a" value="${state.soap.a}"
+                                    oninput="state.soap.a = this.value"
+                                    class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">P - Rencana</label>
+                                <input type="text" id="soap-p" value="${state.soap.p}"
+                                    oninput="state.soap.p = this.value"
+                                    class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Saran kode ICD-10 -->
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800 mb-3">Saran kode ICD-10</h3>
+                                <div class="space-y-2.5">
+                                    ${state.icdOptions.map(icd => {
+                                        const active = state.selectedIcd === icd.code;
+                                        return `
+                                            <div onclick="state.selectedIcd = '${icd.code}'; renderActivePage();"
+                                                class="p-3 rounded-lg border text-xs cursor-pointer transition-all ${active ? 'bg-[#E6F4F2] border-[#1E7F74] font-semibold text-[#134E4A]' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                                                <span class="font-bold">${icd.code}</span> &nbsp;${icd.desc}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <div class="pt-5">
+                                <button onclick="handleSaveCpptAndSendEResep()"
+                                    class="px-4 py-2.5 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                                    Simpan dan kirim e-resep
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSaveCpptAndSendEResep() {
+            const patient = state.patients.find(p => p.rm === state.selectedRmeRm) || state.patients[0];
+            const nextRxNo = `RX-0${401 + state.resepList.length}`;
+            
+            state.resepList.unshift({
+                no: nextRxNo,
+                pasien: patient.nama,
+                obat: 'Paracetamol 500 mg, Ambroxol 30 mg',
+                status: 'Diverifikasi'
+            });
+            state.stats.resepMenunggu += 1;
+            addAudit(`Simpan CPPT (${state.selectedIcd}) & E-Resep`, patient.rm);
+
+            showToast(
+                `CPPT (${state.selectedIcd}) disimpan & E-Resep ${nextRxNo} dikirim ke Farmasi!`,
+                'Buka Farmasi',
+                () => navigateTo('Farmasi')
+            );
+        }
+
+        // =====================================================================
+        // LAYAR 5: PETA BED
+        // =====================================================================
+        function renderPetaBed(container) {
+            const countKosong = state.beds.filter(b => b.status === 'Kosong').length;
+            const countTerisi = state.beds.filter(b => b.status === 'Terisi').length;
+            const countBersih = state.beds.filter(b => b.status === 'Dibersihkan').length;
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Peta Bed</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Ketersediaan tempat tidur rawat inap secara live</p>
+                    </div>
+
+                    <!-- Kartu Ruang Melati, Kelas 1 -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800">Ruang Melati, Kelas 1</h3>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#DCFCE7] text-[#166534]">Kosong (${countKosong})</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FEE2E2] text-[#991B1B]">Terisi (${countTerisi})</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FEF3C7] text-[#92400E]">Dibersihkan (${countBersih})</span>
+                                </div>
+                            </div>
+                            <span class="text-[11px] text-slate-400">Klik kotak bed untuk mengubah status</span>
+                        </div>
+
+                        <!-- Grid 6 kolom x 3 baris = 18 Bed -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mt-4">
+                            ${state.beds.map((bed, idx) => {
+                                let style = 'bg-[#DCFCE7] border-[#86EFAC] text-[#166534]';
+                                if (bed.status === 'Terisi') style = 'bg-[#FEE2E2] border-[#FCA5A5] text-[#991B1B]';
+                                if (bed.status === 'Dibersihkan') style = 'bg-[#FEF3C7] border-[#FCD34D] text-[#92400E]';
+
+                                return `
+                                    <button onclick="toggleBedStatus(${idx})"
+                                        class="p-3 rounded-lg border ${style} text-center transition-all hover:scale-[1.02] cursor-pointer">
+                                        <p class="text-xs font-bold">Bed ${bed.no}</p>
+                                        <p class="text-[10px] font-medium mt-0.5">${bed.status}</p>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Kartu Checklist Pulang -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Checklist pulang</h3>
+                        <div class="space-y-2 text-xs text-slate-700 mb-4">
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" ${state.dischargeChecklist.resume ? 'checked' : ''}
+                                    onchange="state.dischargeChecklist.resume = this.checked"
+                                    class="w-4 h-4 rounded border-slate-300 text-[#1E7F74] focus:ring-[#1E7F74]">
+                                <span>Resume medis selesai</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" ${state.dischargeChecklist.obat ? 'checked' : ''}
+                                    onchange="state.dischargeChecklist.obat = this.checked"
+                                    class="w-4 h-4 rounded border-slate-300 text-[#1E7F74] focus:ring-[#1E7F74]">
+                                <span>Obat pulang diserahkan</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" ${state.dischargeChecklist.tagihan ? 'checked' : ''}
+                                    onchange="state.dischargeChecklist.tagihan = this.checked"
+                                    class="w-4 h-4 rounded border-slate-300 text-[#1E7F74] focus:ring-[#1E7F74]">
+                                <span>Tagihan lunas</span>
+                            </label>
+                        </div>
+
+                        <button onclick="navigateTo('Kasir')"
+                            class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                            Lanjut ke Kasir
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleBedStatus(idx) {
+            const cycle = ['Kosong', 'Terisi', 'Dibersihkan'];
+            const current = state.beds[idx].status;
+            const next = cycle[(cycle.indexOf(current) + 1) % cycle.length];
+            state.beds[idx].status = next;
+            addAudit(`Ubah Status Bed ${state.beds[idx].no} -> ${next}`, '-');
+            renderActivePage();
+            showToast(`Status Bed ${state.beds[idx].no} diubah menjadi "${next}".`);
+        }
+
+        // =====================================================================
+        // LAYAR 6: FARMASI
+        // =====================================================================
+        function renderFarmasi(container) {
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Farmasi</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Verifikasi e-resep dengan peringatan alergi</p>
+                    </div>
+
+                    <!-- Banner Peringatan Merah Lembut -->
+                    <div class="bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] px-4 py-2.5 rounded-xl text-xs font-medium">
+                        ⚠️ Pasien alergi Penisilin: Amoxicillin ditolak, ganti dengan alternatif.
+                    </div>
+
+                    <!-- Kartu Antrean Resep -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Antrean resep</h3>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">No. resep</th>
+                                        <th class="py-2.5 px-3.5">Pasien</th>
+                                        <th class="py-2.5 px-3.5">Obat</th>
+                                        <th class="py-2.5 px-3.5">Status</th>
+                                        <th class="py-2.5 px-3.5">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${state.resepList.map(rx => `
+                                        <tr class="hover:bg-slate-50/80">
+                                            <td class="py-2.5 px-3.5 font-mono font-semibold text-slate-700 whitespace-nowrap">${rx.no}</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${rx.pasien}</td>
+                                            <td class="py-2.5 px-3.5 text-slate-600">${rx.obat}</td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">${getBadgeHtml(rx.status)}</td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">
+                                                ${rx.status === 'Diverifikasi' ? `
+                                                    <button onclick="handOverPrescription('${rx.no}')"
+                                                        class="px-3 py-1 rounded-md bg-[#1E7F74] hover:bg-[#16635A] text-white text-[11px] font-semibold cursor-pointer">
+                                                        Serahkan
+                                                    </button>
+                                                ` : rx.status === 'Perlu cek' ? `
+                                                    <button onclick="openFarmasiModal('${rx.no}')"
+                                                        class="px-3 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-semibold cursor-pointer">
+                                                        Tinjau
+                                                    </button>
+                                                ` : `
+                                                    <span class="text-[11px] text-slate-400">Selesai</span>
+                                                `}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openFarmasiModal(rxNo) {
+            const rx = state.resepList.find(r => r.no === rxNo);
+            if (!rx) return;
+            state.reviewingRxNo = rxNo;
+            document.getElementById('modal-farmasi-desc').textContent = `Pasien ${rx.pasien} memiliki riwayat alergi Penisilin.`;
+            document.getElementById('modal-farmasi-obat').textContent = rx.obat;
+            document.getElementById('modal-farmasi').classList.remove('hidden');
+        }
+
+        function closeFarmasiModal() {
+            document.getElementById('modal-farmasi').classList.add('hidden');
+            state.reviewingRxNo = null;
+        }
+
+        function confirmFarmasiAlternative() {
+            const rx = state.resepList.find(r => r.no === state.reviewingRxNo);
+            const altObat = document.getElementById('modal-farmasi-alt').value;
+            if (rx) {
+                rx.obat = altObat;
+                rx.status = 'Diverifikasi';
+                addAudit(`Ganti Obat Alergi (${rx.no})`, 'RM-00145');
+                showToast(`Resep ${rx.no} diganti ke ${altObat} & Diverifikasi.`);
+            }
+            closeFarmasiModal();
+            renderActivePage();
+        }
+
+        function handOverPrescription(rxNo) {
+            const rx = state.resepList.find(r => r.no === rxNo);
+            if (!rx) return;
+            rx.status = 'Diserahkan';
+            state.stats.resepMenunggu = Math.max(0, state.stats.resepMenunggu - 1);
+
+            // Tambah biaya obat ke Kasir jika pasien ada di tagihan
+            if (state.tagihanPasien[rx.pasien]) {
+                state.tagihanPasien[rx.pasien].items.push({
+                    nama: `Resep Tambahan (${rx.no})`,
+                    qty: 1,
+                    biaya: 75000
+                });
+            }
+
+            addAudit(`Penyerahan Obat (${rx.no})`, '-');
+            renderActivePage();
+            showToast(`Obat ${rx.no} untuk ${rx.pasien} telah diserahkan & tagihan masuk Kasir.`);
+        }
+
+        // =====================================================================
+        // LAYAR 7: KASIR
+        // =====================================================================
+        function renderKasir(container) {
+            const names = Object.keys(state.tagihanPasien);
+            const activeName = state.tagihanPasien[state.selectedKasirPasien] ? state.selectedKasirPasien : names[0];
+            const bill = state.tagihanPasien[activeName];
+            const total = bill.items.reduce((sum, item) => sum + item.biaya, 0);
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Kasir</h1>
+                            <p class="text-xs text-slate-500 mt-0.5">Rincian biaya dan pembayaran</p>
+                        </div>
+                        <select onchange="state.selectedKasirPasien = this.value; renderActivePage();"
+                            class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E7F74]">
+                            ${names.map(n => `
+                                <option value="${n}" ${n === activeName ? 'selected' : ''}>Tagihan: ${n} (${state.tagihanPasien[n].rm})</option>
+                            `).join('')}
+                        </select>
+                    </div>
+
+                    <!-- Kartu Tagihan -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold text-slate-800">Tagihan ${activeName}</h3>
+                            ${bill.lunas ? getBadgeHtml('Lunas') : `<span class="text-[11px] font-medium text-slate-500">Penjamin: ${bill.penjamin}</span>`}
+                        </div>
+
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">Item</th>
+                                        <th class="py-2.5 px-3.5">Qty</th>
+                                        <th class="py-2.5 px-3.5">Biaya</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${bill.items.map(item => `
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-700">${item.nama}</td>
+                                            <td class="py-2.5 px-3.5 text-slate-600">${item.qty}</td>
+                                            <td class="py-2.5 px-3.5 font-medium text-slate-800">${formatRupiah(item.biaya)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-sm font-bold text-slate-800 mt-4">
+                            Total: ${formatRupiah(total)}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2.5 mt-4">
+                            <button onclick="handleBayarLunas('${activeName}')"
+                                class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                                ${bill.lunas ? '✓ Sudah Lunas' : 'Bayar lunas'}
+                            </button>
+                            <button onclick="openKuitansiModal('${activeName}')"
+                                class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-700 transition-all cursor-pointer">
+                                Cetak kuitansi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleBayarLunas(nama) {
+            const bill = state.tagihanPasien[nama];
+            if (!bill) return;
+            bill.lunas = true;
+            addAudit('Pelunasan Tagihan Kasir', bill.rm, 'Berhasil');
+            renderActivePage();
+            showToast(`Pembayaran tagihan ${nama} (${bill.rm}) berhasil dilunasi.`);
+        }
+
+        function openKuitansiModal(nama) {
+            const bill = state.tagihanPasien[nama];
+            const total = bill.items.reduce((sum, item) => sum + item.biaya, 0);
+
+            document.getElementById('kuitansi-body').innerHTML = `
+                <div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">
+                    <p class="text-xs font-bold text-[#1E7F74] uppercase">RSU MEDIKA NUSANTARA</p>
+                    <p class="text-[11px] text-slate-500">Kuitansi Pembayaran Layanan Kesehatan</p>
+                </div>
+                <div class="text-xs space-y-1 mb-3">
+                    <p><span class="text-slate-500">Pasien:</span> <strong>${nama}</strong> (${bill.rm})</p>
+                    <p><span class="text-slate-500">Penjamin:</span> ${bill.penjamin}</p>
+                    <p><span class="text-slate-500">Status:</span> ${bill.lunas ? 'LUNAS' : 'BELUM LUNAS'}</p>
+                </div>
+                <div class="border-y border-slate-200 py-2 space-y-1.5 text-xs mb-3">
+                    ${bill.items.map(i => `
+                        <div class="flex justify-between">
+                            <span>${i.nama} (x${i.qty})</span>
+                            <span class="font-medium">${formatRupiah(i.biaya)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="flex justify-between text-sm font-bold text-slate-800 mb-5">
+                    <span>Total Bayar</span>
+                    <span>${formatRupiah(total)}</span>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button onclick="document.getElementById('modal-kuitansi').classList.add('hidden')"
+                        class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 cursor-pointer">
+                        Tutup
+                    </button>
+                    <button onclick="document.getElementById('modal-kuitansi').classList.add('hidden'); showToast('Kuitansi berhasil dikirim ke printer.');"
+                        class="px-4 py-2 rounded-lg bg-[#1E7F74] text-white text-xs font-semibold cursor-pointer">
+                        Cetak Sekarang
+                    </button>
+                </div>
+            `;
+            document.getElementById('modal-kuitansi').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // LAYAR 8: SATUSEHAT
+        // =====================================================================
+        function renderSatusehat(container) {
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">SATUSEHAT</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Integrasi SATUSEHAT dan BPJS, data terenkripsi</p>
+                    </div>
+
+                    <!-- Banner Hijau Lembut -->
+                    <div class="bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] px-4 py-2.5 rounded-xl text-xs font-medium">
+                        ✓ Terhubung. Sinkron terakhir hari ini pukul 10:15.
+                    </div>
+
+                    <!-- 3 Kartu Statistik Sejajar -->
+                    <div class="grid grid-cols-3 gap-3.5">
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Terkirim</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1">${state.satusehatStats.terkirim}</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Menunggu</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1">${state.satusehatStats.menunggu}</p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 shadow-2xs">
+                            <p class="text-[11px] font-medium text-slate-500">Gagal</p>
+                            <p class="text-2xl font-bold text-slate-800 mt-1">${state.satusehatStats.gagal}</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Antrean Pengiriman -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Antrean pengiriman</h3>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">ID kunjungan</th>
+                                        <th class="py-2.5 px-3.5">Pasien</th>
+                                        <th class="py-2.5 px-3.5">Status</th>
+                                        <th class="py-2.5 px-3.5">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${state.satusehatQueue.map((item, idx) => `
+                                        <tr class="hover:bg-slate-50/80">
+                                            <td class="py-2.5 px-3.5 font-mono font-semibold text-slate-700">${item.id}</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${item.pasien}</td>
+                                            <td class="py-2.5 px-3.5">${getBadgeHtml(item.status)}</td>
+                                            <td class="py-2.5 px-3.5">
+                                                ${item.status === 'Gagal' ? `
+                                                    <button onclick="sendSatusehatItem(${idx})"
+                                                        class="px-3 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-semibold cursor-pointer">
+                                                        Kirim ulang
+                                                    </button>
+                                                ` : item.status === 'Menunggu' ? `
+                                                    <button onclick="sendSatusehatItem(${idx})"
+                                                        class="px-3 py-1 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-semibold cursor-pointer">
+                                                        Kirim
+                                                    </button>
+                                                ` : `
+                                                    <span class="text-slate-400">—</span>
+                                                `}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="navigateTo('Audit Log')"
+                                class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                                Lihat Audit Log
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendSatusehatItem(idx) {
+            const item = state.satusehatQueue[idx];
+            if (!item || item.status === 'Terkirim') return;
+
+            if (item.status === 'Gagal') {
+                state.satusehatStats.gagal = Math.max(0, state.satusehatStats.gagal - 1);
+            } else if (item.status === 'Menunggu') {
+                state.satusehatStats.menunggu = Math.max(0, state.satusehatStats.menunggu - 1);
+            }
+            item.status = 'Terkirim';
+            state.satusehatStats.terkirim += 1;
+
+            addAudit(`Kirim FHIR SATUSEHAT (${item.id})`, '-');
+            renderActivePage();
+            showToast(`Data kunjungan ${item.id} (${item.pasien}) berhasil terkirim ke SATUSEHAT.`);
+        }
+
+        // =====================================================================
+        // LAYAR 9: AUDIT LOG
+        // =====================================================================
+        function renderAuditLog(container) {
+            const roles = ['Dokter', 'Perawat', 'Pendaftaran', 'Kasir/RM', 'Apoteker', 'Admin'];
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Audit Log dan Hak Akses</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Semua akses tercatat: siapa, kapan, dan bagian mana</p>
+                    </div>
+
+                    <!-- Kartu 1: Audit log -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Audit log</h3>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">Waktu</th>
+                                        <th class="py-2.5 px-3.5">Pengguna</th>
+                                        <th class="py-2.5 px-3.5">Aksi</th>
+                                        <th class="py-2.5 px-3.5">No. RM</th>
+                                        <th class="py-2.5 px-3.5">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${state.auditLogs.map(log => `
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 text-slate-600 whitespace-nowrap">${log.waktu}</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800 whitespace-nowrap">${log.pengguna}</td>
+                                            <td class="py-2.5 px-3.5 text-slate-700">${log.aksi}</td>
+                                            <td class="py-2.5 px-3.5 font-mono text-slate-600 whitespace-nowrap">${log.rm}</td>
+                                            <td class="py-2.5 px-3.5 whitespace-nowrap">${getBadgeHtml(log.status)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Hak akses per peran -->
+                    <div class="bg-white rounded-xl border border-[#E2ECEA] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Hak akses per peran</h3>
+                        <div class="overflow-x-auto rounded-lg border border-[#E2ECEA]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#D5ECE9] text-[#1E3A37] text-[11px] font-bold">
+                                        <th class="py-2.5 px-3.5">Menu</th>
+                                        ${roles.map(r => `<th class="py-2.5 px-3 text-center">${r}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E2ECEA] text-xs">
+                                    ${state.roleMatrix.map(row => `
+                                        <tr>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${row.menu}</td>
+                                            ${roles.map(r => `
+                                                <td class="py-2.5 px-3 text-center font-semibold ${row[r] ? 'text-[#1E7F74]' : 'text-slate-400'}">
+                                                    ${row[r] ? '✓' : '—'}
+                                                </td>
+                                            `).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="navigateTo('Beranda')"
+                                class="px-4 py-2 rounded-lg bg-[#1E7F74] hover:bg-[#16635A] text-white text-xs font-semibold transition-all cursor-pointer">
+                                Kembali ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
